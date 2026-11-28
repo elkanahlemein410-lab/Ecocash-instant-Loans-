@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EcoCash-style Zimbabwe Loans</title>
+<title>EcoCash-style Loan Demo</title>
 <style>
 :root{--blue:#1768c5;--royal:#596bd0;--purple:#a34fc4;--ink:#222;--muted:#777;--line:#ddd;--soft:#f5f7fa;--red:#c82020}
 *{box-sizing:border-box}body{margin:0;background:#eee;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
@@ -43,7 +43,7 @@ button{border:0;border-radius:11px;padding:18px 20px;font-size:18px;font-weight:
 </style>
 </head>
 <body>
-<header><div class="logo">Eco<span>Cash</span></div><div class="official">OFFICIAL ·  OFFICIAL</div></header>
+<header><div class="logo">Eco<span>Cash</span></div><div class="demo">DEMO ONLY · NOT OFFICIAL</div></header>
 <main>
 <section id="home" class="panel">
 <h1>Get Your Loan Approved Fast</h1><p class="sub">Quick approval · Competitive rates · Flexible terms</p>
@@ -84,47 +84,47 @@ button{border:0;border-radius:11px;padding:18px 20px;font-size:18px;font-weight:
 <div class="sumline"><span>Loan Term:</span><strong id="sumTerm">6 Months</strong></div>
 <div class="sumline"><span>Purpose:</span><strong id="sumPurpose">Education</strong></div>
 <div class="sumline" style="border:0"><span>Applicant:</span><strong id="sumApplicant">Applicant name</strong></div></div>
-<button class="secondary" onclick="show('step2')">PREVIOUS</button><button class="primary" onclick="show('Login')">SUBMIT APPLICATION</button>
+<button class="secondary" onclick="show('step2')">PREVIOUS</button><button class="primary" onclick="show('demoLogin')">SUBMIT DEMO APPLICATION</button>
 </section>
 
-<section id="Login" class="panel hidden">
-<div class="center"><h1> Login</h1><p class="sub">Real screen — wallet connection</p></div>
-<div class="notice">Ensure credential are correct.For loan verification.</div>
-<div class="field"><label> phone number</label><input value="+263 000000000" readonly></div>
-<label style="font-weight:bold">Enter PIN (4 digits)</label>
+<section id="demoLogin" class="panel hidden">
+<div class="center"><h1>Demo Login</h1><p class="sub">Test screen only — no wallet connection</p></div>
+<div class="notice">This is a visual prototype. Do not enter a real EcoCash PIN, password, or financial credential. No data is sent or stored.</div>
+<div class="field"><label>Demo phone number</label><input value="+263 000000000" readonly></div>
+<label style="font-weight:bold">Enter test PIN (4 digits)</label>
 <div class="pinrow"><input maxlength="1" inputmode="numeric" class="pin"><input maxlength="1" inputmode="numeric" class="pin"><input maxlength="1" inputmode="numeric" class="pin"><input maxlength="1" inputmode="numeric" class="pin"></div>
-<button class="primary" onclick="checkPin()">LOGIN</button>
+<button class="primary" onclick="checkPin()">LOGIN TO DEMO</button>
 </section>
 
-<section id="processing" class="panel hidden center"><div class="spinner"></div><h1>Processing...</h1><p class="sub">Preparing  verification...</p></section>
+<section id="processing" class="panel hidden center"><div class="spinner"></div><h1>Processing...</h1><p class="sub">Preparing demo verification...</p></section>
 
 <section id="otpPage" class="panel hidden">
-<h1 style="text-align:left"> OTP Verification</h1><p class="sub" style="text-align:left">Enter the six-digit test code shown below.</p>
-<div class="notice"> CODE: 123456.SMS is sent.verify real otp received.</div>
+<h1 style="text-align:left">Demo OTP Verification</h1><p class="sub" style="text-align:left">Enter the six-digit test code shown below.</p>
+<div class="notice">DEMO CODE: 123456. No SMS is sent. This page does not verify real phone ownership.</div>
 <div class="otp"><input maxlength="1" inputmode="numeric" class="otpDigit"><input maxlength="1" inputmode="numeric" class="otpDigit"><input maxlength="1" inputmode="numeric" class="otpDigit"><input maxlength="1" inputmode="numeric" class="otpDigit"><input maxlength="1" inputmode="numeric" class="otpDigit"><input maxlength="1" inputmode="numeric" class="otpDigit"></div>
 <p class="center" id="resend">Demo verification code is available immediately.</p>
 <button class="primary" onclick="checkOtp()">SUBMIT</button>
 </section>
 
-<section id="otpProcessing" class="panel hidden center"><div class="spinner"></div><h1>Verifying code</h1><p class="sub">Please wait...</p></section>
-<section id="success" class="panel center hidden"><h1>complete</h1><p class="sub">PIN and OTP accepted.</p><button class="primary" onclick="location.reload()">START AGAIN</button></section>
+<section id="otpProcessing" class="panel hidden center"><div class="spinner"></div><h1>Verifying demo code</h1><p class="sub">Please wait...</p></section>
+<section id="success" class="panel center hidden"><h1>Demo complete</h1><p class="sub">The test PIN and OTP were accepted. No loan application was submitted and no wallet was accessed.</p><button class="primary" onclick="location.reload()">START AGAIN</button></section>
 </main>
-<div class="footer">© Ecocash 2026 ·official</div>
-<div id="modal" class="modalback hidden"><div class="modal"><h2 id="modalTitle">Wrong PIN!</h2><p id="modalText">Incorrect PIN. Please try again.</p><button onclick="closeModal()">OK</button></div></div>
+<div class="footer">© 2026 · Demonstration interface only</div>
+<div id="modal" class="modalback hidden"><div class="modal"><h2 id="modalTitle">Wrong PIN!</h2><p id="modalText">Incorrect test PIN. Please try again.</p><button onclick="closeModal()">OK</button></div></div>
 <script>
-const pages=['home','step1','step2','step3','Login','processing','otpPage','otpProcessing','success'];
+const pages=['home','step1','step2','step3','demoLogin','processing','otpPage','otpProcessing','success'];
 function show(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));window.scrollTo(0,0)}
 function money(n){return '$'+Number(n).toLocaleString('en-US')}
 function updateCalc(){let a=+amount.value,t=+term.value;amountText.textContent=money(a);termText.textContent=t+' months';payment.textContent=money(Math.round(a*1.08/t))}
 amount.addEventListener('input',updateCalc);term.addEventListener('input',updateCalc);updateCalc();
 function toStep2(){loanAmount.value=amount.value;loanTerm.value=term.value+' Months';show('step2')}
-function toStep3(){if(!first.value.trim()||!last.value.trim()||!email.value.trim()||!phone.value.trim()){alert('Please complete the applicant details.');return}
+function toStep3(){if(!first.value.trim()||!last.value.trim()||!email.value.trim()||!phone.value.trim()){alert('Please complete the demo applicant details.');return}
 sumAmount.textContent=money(loanAmount.value);sumTerm.textContent=loanTerm.value;sumPurpose.textContent=purpose.value||'Not specified';sumApplicant.textContent=first.value+' '+last.value;show('step3')}
 function modal(title,msg){modalTitle.textContent=title;modalText.textContent=msg;document.getElementById('modal').classList.remove('hidden')}
 function closeModal(){document.getElementById('modal').classList.add('hidden')}
-function checkPin(){let v=[...document.querySelectorAll('.pin')].map(x=>x.value).join('');if(v!=='1234'){modal('Wrong PIN!','Incorrect demo PIN. Please check the  PIN and try again.');return}
+function checkPin(){let v=[...document.querySelectorAll('.pin')].map(x=>x.value).join('');if(v!=='1234'){modal('Wrong PIN!','Incorrect demo PIN. Please check the test PIN and try again.');return}
 show('processing');setTimeout(()=>show('otpPage'),1200)}
-function checkOtp(){let v=[...document.querySelectorAll('.otpDigit')].map(x=>x.value).join('');if(v!=='123456'){modal('Wrong code!','The OTP is incorrect. Check the  code and try again.');return}
+function checkOtp(){let v=[...document.querySelectorAll('.otpDigit')].map(x=>x.value).join('');if(v!=='123456'){modal('Wrong code!','The demo OTP is incorrect. Check the test code and try again.');return}
 show('otpProcessing');setTimeout(()=>show('success'),1200)}
 document.querySelectorAll('.pin,.otpDigit').forEach((el,i,arr)=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&arr[i+1])arr[i+1].focus()}));
 </script>
